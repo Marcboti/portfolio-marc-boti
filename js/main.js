@@ -80,7 +80,11 @@ if (fieldSlideshow) {
     }
   };
 
-  reducedMotion.addEventListener("change", updateTimer);
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", updateTimer);
+  } else {
+    reducedMotion.addListener(updateTimer);
+  }
   showSlide(activeIndex);
   updateTimer();
 }
@@ -139,12 +143,18 @@ if (map) {
   });
 }
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold: 0.12});
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+const revealElements = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.documentElement.classList.add("reveal-animations");
+  revealElements.forEach(el => observer.observe(el));
+} else {
+  revealElements.forEach(el => el.classList.add("visible"));
+}

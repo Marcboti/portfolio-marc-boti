@@ -1083,12 +1083,15 @@ h2.display {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity .6s ease, transform .6s ease;
 }
 
-.reveal.visible {
+.reveal-animations .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-animations .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -1278,7 +1281,7 @@ h2.display {
     display: none;
   }
 
-  .reveal {
+  .reveal-animations .reveal {
     opacity: 1;
     transform: none;
     transition: none;
